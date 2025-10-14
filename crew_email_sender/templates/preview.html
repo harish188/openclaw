@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head><title>Preview Email</title></head>
+<body>
+  <h2>Preview Email</h2>
+  <p><strong>To:</strong> {{ recipients|join(', ') }}</p>
+  <p><strong>Subject:</strong> {{ subject }}</p>
+  <hr>
+  <pre>{{ body }}</pre>
+  <hr>
+  <form method="POST">
+    <button type="submit">Confirm & Send</button>
+  </form>
+  <a href="/">← Back</a>
+</body>
+</html>

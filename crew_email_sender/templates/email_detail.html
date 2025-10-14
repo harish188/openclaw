@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head><title>Email Details</title></head>
+<body>
+  <h2>Email #{{ id }}</h2>
+  <a href="/dashboard">← Back to Dashboard</a>
+  <hr>
+  <p><strong>Timestamp:</strong> {{ email.timestamp }}</p>
+  <p><strong>Subject:</strong> {{ email.subject }}</p>
+  <p><strong>Status:</strong> {{ email.status }}</p>
+  <p><strong>Recipients:</strong> {{ email.recipients|join(', ') }}</p>
+  <hr>
+  <pre>{{ email.body }}</pre>
+</body>
+</html>

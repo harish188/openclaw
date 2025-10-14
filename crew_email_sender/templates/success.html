@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sent</title></head>
+<body>
+  {% if success %}
+    <h2 style="color:green">Email sent successfully!</h2>
+  {% else %}
+    <h2 style="color:red">Failed to send email.</h2>
+  {% endif %}
+  <a href="/">Send another</a> | <a href="/dashboard">View Dashboard</a>
+</body>
+</html>

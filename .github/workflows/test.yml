@@ -1,0 +1,63 @@
+name: Test Automation System
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test-backend:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Set up Python 3.9
+      uses: actions/setup-python@v4
+      with:
+        python-version: 3.9
+    
+    - name: Install dependencies
+      run: |
+        cd zoho-clickup-automation
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+    
+    - name: Validate setup
+      run: |
+        cd zoho-clickup-automation
+        python validate_setup.py
+    
+    - name: Run tests
+      run: |
+        cd zoho-clickup-automation
+        python test_automation.py
+
+  test-frontend:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        cache: 'npm'
+        cache-dependency-path: zoho-clickup-frontend/package-lock.json
+    
+    - name: Install dependencies
+      run: |
+        cd zoho-clickup-frontend
+        npm ci
+    
+    - name: Build application
+      run: |
+        cd zoho-clickup-frontend
+        npm run build
+    
+    - name: Run linter
+      run: |
+        cd zoho-clickup-frontend
+        npm run lint

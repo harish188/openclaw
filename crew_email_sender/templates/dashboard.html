@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head><title>Dashboard</title></head>
+<body>
+  <h2>📊 Sent Email Dashboard</h2>
+  <a href="/">← Send New Email</a> | <a href="/export">⬇ Export CSV</a>
+  <hr>
+  {% if emails %}
+    <table border="1" cellpadding="6">
+      <tr>
+        <th>#</th>
+        <th>Timestamp</th>
+        <th>Subject</th>
+        <th>Status</th>
+        <th>Recipients</th>
+        <th>Action</th>
+      </tr>
+      {% for email in emails %}
+      <tr>
+        <td>{{ loop.index0 }}</td>
+        <td>{{ email.timestamp }}</td>
+        <td>{{ email.subject[:50] }}</td>
+        <td>{{ email.status }}</td>
+        <td>{{ email.recipients|join(', ') }}</td>
+        <td><a href="/email/{{ loop.index0 }}">View</a></td>
+      </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p>No emails sent yet.</p>
+  {% endif %}
+</body>
+</html>

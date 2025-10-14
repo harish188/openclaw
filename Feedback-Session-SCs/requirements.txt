@@ -1,0 +1,9 @@
+langchain
+langchain-community
+langchain-openai
+openai
+fpdf
+speechrecognition
+pyttsx3
+pyaudio
+python-dotenv
